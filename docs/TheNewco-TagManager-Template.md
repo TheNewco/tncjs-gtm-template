@@ -206,9 +206,13 @@ When the TNCiD tag fires, it will push the following event to the DataLayer:
 dataLayer.push({
   event: "tncid-retrieved",
   tncid: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  eid: "yyyyyyyy-yyyy-yyyy-yyyy-yyyyyyyyyyyy",
   gtm.uniqueEventId: 232
 })
 ```
+
+- `tncid` is the user's TNCiD.
+- `eid` is the unique ID of the hit that has just been sent. A new `tncid-retrieved` event is pushed for every hit, each with its own `eid`. It can be stored together with a transaction (e.g. an order) and sent back to The Newco in an offline/batch data feed, to link that transaction to the exact tracked event.
 
 ![DataLayer push result in GTM preview](images/013_push_data_layer_event_result.png)
 
@@ -251,13 +255,13 @@ Every time the TNCiD tag fires, the `tncid-retrieved` DataLayer event is trigger
 
 This template features a function to trigger a custom event in the window, providing a useful way for event dispatching.
 
-For instance, if you activate the `tncid-retrieved` event in the template, you can then call a listener in the code that waits for the The Newco event and performs specific actions. The TNCiD is available in `event.detail.tncid`.
+For instance, if you activate the `tncid-retrieved` event in the template, you can then call a listener in the code that waits for the The Newco event and performs specific actions. The TNCiD is available in `event.detail.tncid` and the ID of the hit in `event.detail.eid`.
 
 Here's an example of how you might include the `tncid-retrieved` custom event trigger in the template and then execute code on the website to, for instance, display an alert or run custom code:
 
 ```javascript
 window.addEventListener('tncid-retrieved', event => {
-  console.log('TNCiD', event.detail.tncid);
+  console.log('TNCiD', event.detail.tncid, 'EID', event.detail.eid);
   window.alert('Welcome back!');
 });
 ```

@@ -363,10 +363,11 @@ const encodeUriComponent = require('encodeUriComponent');
 
 let dataLayerCallback = ()=>{};
 if (queryPermission('access_globals', 'readwrite', 'dataLayer')) {
-  dataLayerCallback = (eventName, tncid) => {
+  dataLayerCallback = (eventName, tncid, eid) => {
     callInWindow('dataLayer.push', {
       event: eventName,
-      tncid: tncid
+      tncid: tncid,
+      eid: eid
     });
   };
 }
@@ -423,8 +424,8 @@ function registerListeners(){
 
   if (DataLayerEventName && !registered['dataLayer:' + DataLayerEventName]) {
     __tncOn('data-sent', (res)=>{
-      log('DataLayer Event triggering', DataLayerEventName, res.tncid);
-      dataLayerCallback(DataLayerEventName, res.tncid);
+      log('DataLayer Event triggering', DataLayerEventName, res.tncid, res.eid);
+      dataLayerCallback(DataLayerEventName, res.tncid, res.eid);
     });
     registered['dataLayer:' + DataLayerEventName] = true;
     changed = true;
@@ -433,8 +434,8 @@ function registerListeners(){
   if (WindowCustomEventName && !registered['window:' + WindowCustomEventName]) {
     let __tncCustomEvent = copyFromWindow(TNCObjectName + '.CustomEvent');
     __tncOn('data-sent', (res)=>{
-      log('WindowCustomEvent triggering', WindowCustomEventName, res.tncid);
-      __tncCustomEvent(WindowCustomEventName, { tncid: res.tncid });
+      log('WindowCustomEvent triggering', WindowCustomEventName, res.tncid, res.eid);
+      __tncCustomEvent(WindowCustomEventName, { tncid: res.tncid, eid: res.eid });
     });
     registered['window:' + WindowCustomEventName] = true;
     changed = true;
