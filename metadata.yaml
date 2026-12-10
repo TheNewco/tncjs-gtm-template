@@ -1,6 +1,11 @@
 homepage: "https://www.thenewco.tech/"
 documentation: "https://github.com/TheNewco/tncjs-gtm-template/blob/main/docs/TheNewco-TagManager-Template.md"
 versions:
+  - sha: 8443e5f2532860ddf8a87c96345eba1e776f96d3
+    changeNotes: >-
+      The "Push dataLayer Event" and "window CustomEvent" options now also
+      include the `eid` (unique ID of each hit) next to `tncid`, so it can be
+      stored with a transaction and matched with offline/batch data.
   - sha: ffc3e9ea1cf696425e06a6cb644645ffab6135d4
     changeNotes: >-
       Reliable per-event delivery: each tag firing now sends its own
